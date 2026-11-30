@@ -251,9 +251,28 @@ test.describe('nothing pushes the document sideways, at any phone width', () => 
         page.evaluate(() => {
           const doc = document.documentElement;
           if (doc.scrollWidth <= doc.clientWidth) return null;
+          // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+          // the nearest scroller, so skip ancestors that do not establish one.
           const clipped = (el: Element): boolean => {
+            const pos = getComputedStyle(el).position;
+            if (pos === 'fixed') return false;
+            let needPositioned = pos === 'absolute';
             for (let n = el.parentElement; n && n !== doc; n = n.parentElement) {
-              if (/auto|scroll|hidden|clip/.test(getComputedStyle(n).overflowX)) return true;
+              const style = getComputedStyle(n);
+              if (needPositioned) {
+                if (
+                  style.position === 'static' &&
+                  style.transform === 'none' &&
+                  style.filter === 'none' &&
+                  style.perspective === 'none' &&
+                  !style.contain.includes('paint') &&
+                  !style.contain.includes('layout')
+                ) {
+                  continue;
+                }
+                needPositioned = false;
+              }
+              if (/auto|scroll|hidden|clip/.test(style.overflowX)) return true;
             }
             return false;
           };
