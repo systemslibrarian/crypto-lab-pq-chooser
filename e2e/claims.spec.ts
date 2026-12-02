@@ -569,8 +569,8 @@ test.describe('negative claim: what a page made of measurements cannot see', () 
     //    and not behind a disclosure the reader has to open.
     const claim = page.locator('[data-negative-claim]');
     await expect(claim).toBeVisible();
-    await expect(claim).toContainText('ML-KEM decapsulation reports no error');
-    await expect(claim).toContainText('not a size, not a timing, not a completed round trip');
+    await expect(claim).toContainText('ML-KEM decapsulation rejects malformed inputs at the interface');
+    await expect(claim).toContainText('This correctly sized ciphertext failed the internal consistency check');
     expect(
       await claim.evaluate((el) => el.closest('details') === null),
       'the negative claim must not be behind a disclosure'
@@ -604,7 +604,8 @@ test.describe('negative claim: what a page made of measurements cannot see', () 
     // Every risk row points somewhere a reader can go and check it.
     const links = page.locator('#risk a[href^="https://systemslibrarian.github.io/crypto-lab-"]');
     expect(await links.count()).toBeGreaterThanOrEqual(4);
-    await expect(page.locator('#risk')).toContainText('Implicit rejection');
+    await expect(page.locator('#risk')).toContainText('validates inputs before implicit rejection');
+    await expect(page.locator('#risk')).toContainText('wrong type or length');
     await expect(page.locator('#risk')).toContainText('KyberSlash');
     // ...and the SLH-DSA row cites this page's own measurement, which the
     // derivation log actually holds.
@@ -745,8 +746,9 @@ test.describe('the shortlist says where every part of it came from', () => {
   test('device speed is stated as absent rather than filled in', async ({ page }) => {
     test.setTimeout(600_000);
     await derivedPage(page);
-    await expect(page.locator('[data-shortlist-state="ready"]')).toContainText('not');
-    await expect(page.locator('.candidate').first()).toContainText('Device speed is not part of this shortlist yet');
+    await expect(page.locator('[data-shortlist-state="ready"]')).toContainText('The benchmark has yet to run.');
+    await expect(page.locator('[data-shortlist-state="ready"]')).toContainText('The ranking uses derived byte sizes');
+    await expect(page.locator('.candidate').first()).toContainText('No benchmark timing is available for this candidate');
   });
 
   test('a deferred set is named as unranked, not quietly dropped', async ({ page }) => {
@@ -760,6 +762,13 @@ test.describe('the shortlist says where every part of it came from', () => {
     await expect(note).toBeVisible();
     await expect(note).toContainText('not ranked from their published figures');
     await expect(note).toContainText('SLH-DSA-SHA2-256s');
+    await page.selectOption('#c-category', '5');
+    await page.selectOption('#c-wire', 'tight');
+    await page.locator('#c-sidechannel').check();
+    await expect(page.locator('[data-shortlist-state="empty"]')).toContainText('Some sets passed the initial filters');
+    await expect(note).toContainText('SLH-DSA-SHA2-256s');
+    await page.locator('.excluded-panel > summary').click();
+    await expect(page.locator('.excluded-panel')).toContainText('byte ceiling');
   });
 
   test('a constraint really removes a candidate, and the page says why', async ({ page }) => {
@@ -786,12 +795,22 @@ test.describe('the shortlist says where every part of it came from', () => {
   test('the two tracks are not presented as interchangeable', async ({ page }) => {
     test.setTimeout(600_000);
     await derivedPage(page);
-    await expect(page.locator('#role-note')).toContainText('needs both');
+    await expect(page.locator('#role-note')).toContainText('pre-shared key');
     const kemNote = await page.locator('#role-note').innerText();
-    await page.locator('#role-signature').click();
+    const kemTab = page.locator('#role-kem');
+    const signatureTab = page.locator('#role-signature');
+    await expect(kemTab).toHaveAttribute('tabindex', '0');
+    await expect(signatureTab).toHaveAttribute('tabindex', '-1');
+    await kemTab.press('ArrowRight');
+    await expect(signatureTab).toBeFocused();
+    await expect(signatureTab).toHaveAttribute('aria-selected', 'true');
+    await expect(kemTab).toHaveAttribute('tabindex', '-1');
     const sigNote = await page.locator('#role-note').innerText();
     expect(sigNote).not.toBe(kemNote);
-    expect(sigNote).toContain('needs both');
+    expect(sigNote).toContain('trusting the link between that verification key and the signer');
+    await signatureTab.press('Home');
+    await expect(kemTab).toBeFocused();
+    await expect(kemTab).toHaveAttribute('aria-selected', 'true');
   });
 
   test('the shortlist says what it cannot decide at all', async ({ page }) => {

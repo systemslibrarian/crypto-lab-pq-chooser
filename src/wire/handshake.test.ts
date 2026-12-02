@@ -25,10 +25,10 @@ describe('computeHandshake', () => {
   it('reports four objects, in wire order', () => {
     const cost = computeHandshake('ml_kem768', 'ml_dsa65');
     expect(cost.parts.map((p) => p.message)).toEqual([
-      'ClientHello',
-      'ServerHello',
-      'Certificate',
-      'CertificateVerify',
+      'Client exchange public key',
+      'Server exchange ciphertext',
+      'Authentication public key',
+      'Demonstration signature',
     ]);
   });
 

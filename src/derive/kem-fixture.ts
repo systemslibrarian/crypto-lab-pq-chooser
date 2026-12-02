@@ -125,14 +125,12 @@ export function runKemFixture(flipByteIndex: number): KemFixtureResult {
 /**
  * The negative claim, in one sentence, scoped to what is on this page.
  *
- * Scoped to the construction, never to the field: "ML-KEM decapsulation reports
- * no failure" is true and is what the fixture shows. "Post-quantum KEMs cannot
- * detect corruption" would be false — an AEAD over the derived key detects it
- * immediately, which is what a protocol built on ML-KEM actually does.
+ * Scoped to one correctly sized ciphertext. FIPS 203 checks format and length
+ * before running the internal consistency check illustrated here.
  *
  * One wording, exported once, rendered by the panel and asserted by
  * `e2e/claims.spec.ts`. Delete it and assertion 3 of the negative-claim test
  * fails.
  */
 export const NEGATIVE_CLAIM =
-  'A derivation that succeeds says nothing about whether the scheme is safe to use. Every check on this page passed here, and none of them could have failed: ML-KEM decapsulation reports no error for a corrupted ciphertext, so nothing this page measures — not a size, not a timing, not a completed round trip — can tell a rejected ciphertext from an accepted one.';
+  'ML-KEM decapsulation rejects malformed inputs at the interface. This correctly sized ciphertext failed the internal consistency check and produced a different key without an error. A matching size, ordinary timing, or a separate valid round trip cannot establish that this ciphertext yielded the sender’s key.';

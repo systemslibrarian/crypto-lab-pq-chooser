@@ -75,7 +75,7 @@ export function renderSectionNav(): string {
   const links: Array<[string, string]> = [
     ['#chooser', 'Choose'],
     ['#compare', 'Compare'],
-    ['#wire', 'Handshake bytes'],
+    ['#wire', 'Library buffer bytes'],
     ['#bench', 'Benchmark'],
     ['#matrix', 'The matrix'],
     ['#why-derive', 'Why derive'],
@@ -142,15 +142,16 @@ export function renderScope(): string {
           Every public-key, ciphertext and signature size: produced by
           <span class="mono">${escapeHTML(RUNTIME_FACTS.library.name)}</span>
           ${escapeHTML(RUNTIME_FACTS.library.version)} in a Web Worker in this tab, read off
-          <span class="mono">.length</span>. Every one also round-trips — decapsulated or
-          verified — before its size is shown.
+          <span class="mono">.length</span>. Each matrix row checks a representative valid
+          decapsulation or signature verification. Additional Falcon size samples and
+          wire-calculator buffers are measured separately.
         </li>
         <li>
           Every benchmark figure: measured here, by one harness, in one run, with the sample
           count, the clock resolution and the environment printed beside it.
         </li>
         <li>
-          Every handshake total: the length of four real buffers concatenated, not a sum of
+          Every buffer total: the length of four real buffers concatenated, not a sum of
           published constants.
         </li>
       </ul>

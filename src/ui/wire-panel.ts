@@ -31,14 +31,15 @@ export function renderWirePanel(): string {
   return `
     <section class="card" id="wire" aria-labelledby="wire-h">
       <span class="eyebrow">On the wire</span>
-      <h2 id="wire-h">PQ-dependent bytes in a TLS 1.3 handshake</h2>
+      <h2 id="wire-h">Illustrative key exchange and signature sizes</h2>
       <p class="card-lead">
-        <strong>Not a whole handshake — the part your choice of scheme changes.</strong> One key
-        exchange plus one server authentication, taken from the real key share, ciphertext, public
-        key and signature this page just produced. The page signs a fixed demonstration message for sizing. Framing, extension and cipher-suite lists, the leaf certificate’s issuer signature, the
-        certificate chain above the leaf, the X.509 wrapper, session tickets and the Finished MACs
-        are all excluded; a real ClientHello is several hundred bytes before a key share is added.
-        What is here is the part that moves by kilobytes when you leave X25519 and ECDSA behind.
+        The calculator adds four raw library buffers from one key exchange and a signature
+        over a fixed demonstration message. TLS has its own encodings and permitted algorithms.
+        P-256 and P-384 hybrid key shares in <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">RFC 10024</a>
+        use uncompressed curve points. The standardized client/server shares are 1249/1153 bytes
+        for P-256 plus ML-KEM-768 and 1665/1665 bytes for P-384 plus ML-KEM-1024.
+        This total excludes TLS framing, negotiation fields, X.509 wrappers and certificate chains,
+        session tickets, and Finished authentication tags.
       </p>
       <div class="controls">
         <div class="field">
@@ -49,7 +50,7 @@ export function renderWirePanel(): string {
           <label for="wire-sig">Authentication</label>
           <select id="wire-sig">${sigOptions}</select>
         </div>
-        <button type="button" class="primary" id="wire-run">Compute the handshake</button>
+        <button type="button" class="primary" id="wire-run">Measure the four buffers</button>
       </div>
       <div id="wire-output" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="wire-hybrid"></div>
@@ -64,13 +65,13 @@ export function renderWireResult(cost: HandshakeCost): string {
     )
     .join('');
   const variable = cost.signatureVariable
-    ? `<p class="card-lead">${escapeHTML(cost.sigLabel)} signatures are variable-length, so this total is one draw rather than the handshake’s size. Another draw can have the same or a different length.</p>`
+    ? `<p class="card-lead">${escapeHTML(cost.sigLabel)} signatures are variable-length, so this total is one draw for these raw buffers. Another draw can have the same or a different length.</p>`
     : '';
   return `
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Handshake byte breakdown, scrollable">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Library buffer byte breakdown, scrollable">
       <table>
         <caption>${escapeHTML(cost.kemLabel)} for key exchange, ${escapeHTML(cost.sigLabel)} for authentication. Every figure read off a buffer this page is holding.</caption>
-        <thead><tr><th scope="col">TLS message</th><th scope="col">Object</th><th scope="col">Bytes</th></tr></thead>
+        <thead><tr><th scope="col">Buffer role</th><th scope="col">Object</th><th scope="col">Bytes</th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot>
           <tr>

@@ -39,7 +39,7 @@ const CATEGORIES = [1, 2, 3, 5] as const;
 export function renderChooserPanel(c: Constraints): string {
   const roleTab = (role: Role): string =>
     `<button type="button" class="role-tab" role="tab" id="role-${role}" aria-selected="${c.role === role}"
-      aria-controls="shortlist" data-role="${role}">${escapeHTML(ROLE_LABEL[role])}</button>`;
+      aria-controls="shortlist" tabindex="${c.role === role ? 0 : -1}" data-role="${role}">${escapeHTML(ROLE_LABEL[role])}</button>`;
 
   return `
     <section class="card card-primary" id="chooser" aria-labelledby="chooser-h">
@@ -146,7 +146,7 @@ function candidateCard(shortlist: Shortlist, index: number, pinned: ReadonlySet<
             `<div><span class="pair-label">${escapeHTML(t.operation)} (median)</span><span class="num">${escapeHTML(duration(t.medianMs))}</span></div>`
         )
         .join('')}</div>`
-    : `<p class="card-lead"><em>Device speed is not part of this shortlist yet — run the benchmark below and it will be.</em></p>`;
+    : `<p class="card-lead"><em>No benchmark timing is available for this candidate.</em></p>`;
 
   return `
     <article class="candidate" data-candidate="${escapeHTML(c.schemeId)}" data-rank="${index + 1}">
@@ -182,20 +182,6 @@ export function renderShortlist(
 
   const list = chooseSchemes(constraints, rows, benchmark);
 
-  if (list.candidates.length === 0) {
-    return `<div class="verdict verdict-warn" data-shortlist-state="empty">
-      <span class="verdict-icon" aria-hidden="true">⊘</span>
-      <div class="verdict-body">
-        <div class="verdict-title">NOTHING SURVIVES THESE CONSTRAINTS</div>
-        <p class="verdict-text">${
-          list.excluded.length
-            ? `Every ${escapeHTML(ROLE_LABEL[list.role].toLowerCase())} set was excluded. The closest miss: ${escapeHTML(list.excluded[0].label)} — ${escapeHTML(list.excluded[0].because)}.`
-            : 'No parameter set has been derived on this device yet.'
-        }</p>
-      </div>
-    </div>`;
-  }
-
   const cards = list.candidates.map((_, i) => candidateCard(list, i, pinned)).join('');
   const excluded = list.excluded.length
     ? `<details class="excluded-panel">
@@ -211,10 +197,32 @@ export function renderShortlist(
     ? `<p class="status-line" data-not-derived>${list.notDerived.length} set${list.notDerived.length === 1 ? ' was' : 's were'} left out because nothing has derived ${list.notDerived.length === 1 ? 'it' : 'them'} on this device: ${escapeHTML(list.notDerived.join(', '))}. They are not ranked from their published figures.</p>`
     : '';
 
+  if (list.candidates.length === 0) {
+    return `<div class="verdict verdict-warn" data-shortlist-state="empty">
+      <span class="verdict-icon" aria-hidden="true">⊘</span>
+      <div class="verdict-body">
+        <div class="verdict-title">NO MEASURED CANDIDATES TO RANK</div>
+        <p class="verdict-text">${list.notDerived.length
+          ? 'Some sets passed the initial filters and still need size measurements to check the wire budget.'
+          : 'Every parameter set in this track was excluded by the selected constraints.'}</p>
+      </div>
+    </div>
+    ${deferred}
+    ${excluded}`;
+  }
+
+  const measuredCandidates = list.candidates.filter((candidate) => candidate.timings !== null).length;
+  const timingCoverage = benchmark
+    ? `The benchmark ran and timed ${measuredCandidates} of ${list.candidates.length} shown candidates.`
+    : 'The benchmark has yet to run.';
+  const rankingBasis = list.performanceIncluded
+    ? 'The ranking uses measured verification time where available.'
+    : 'The ranking uses derived byte sizes and the listed selection criteria.';
+
   return `
     <p class="shortlist-lead" data-shortlist-state="ready">
       ${list.candidates.length} to investigate, ordered by ${escapeHTML(list.orderedBy.join('; then '))}.
-      ${list.performanceIncluded ? 'Measured device speed is part of that ordering.' : 'Device speed is <strong>not</strong> part of it — the benchmark has not run.'}
+      ${timingCoverage} ${rankingBasis}
     </p>
     <div class="candidates">${cards}</div>
     ${deferred}

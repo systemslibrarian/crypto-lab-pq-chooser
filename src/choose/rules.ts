@@ -107,11 +107,7 @@ export interface Shortlist {
   excluded: Exclusion[];
   /** The ordering criteria that were applied, in the order they were applied. */
   orderedBy: string[];
-  /**
-   * False until a benchmark run covers at least one candidate. The panel says
-   * so rather than substituting a canned timing, because a device speed nobody
-   * measured is exactly the kind of inherited figure this page exists against.
-   */
+  /** Whether measured verification time was applied as a ranking criterion. */
   performanceIncluded: boolean;
   /** Parameter sets that could not be ranked because nothing derived them. */
   notDerived: string[];
@@ -173,7 +169,7 @@ const FAMILY_CAVEAT: Record<
 > = {
   'ML-KEM': {
     caveat:
-      'Decapsulation never reports a failure: a corrupted ciphertext returns a pseudorandom key, so the caller has to detect corruption somewhere else.',
+      'The ML-KEM interface validates ciphertext type and length. A well-formed ciphertext that fails the internal consistency check yields a pseudorandom key without an error signal.',
     evidence: { label: 'KEM Trap', href: 'https://systemslibrarian.github.io/crypto-lab-kem-trap/' },
   },
   'ML-DSA': {
@@ -294,6 +290,7 @@ export function chooseSchemes(
   // ── Ordering. One criterion at a time, stated. ─────────────────────────────
   const orderedBy: string[] = [];
   const ordered = [...affordable];
+  let performanceIncluded = false;
 
   ordered.sort((a, b) => (a.wireBytes ?? Infinity) - (b.wireBytes ?? Infinity));
   if (constraints.role === 'signature' && constraints.verificationFrequency === 'frequent') {
@@ -302,6 +299,7 @@ export function chooseSchemes(
     const verifyMs = (id: string): number | null =>
       timingsFor(id, benchmark)?.find((t) => t.slot === 'consume')?.medianMs ?? null;
     if (ordered.some((e) => verifyMs(e.scheme.id) !== null)) {
+      performanceIncluded = true;
       orderedBy.push('measured verification time, for the sets the benchmark covered');
       ordered.sort((a, b) => (verifyMs(a.scheme.id) ?? Infinity) - (verifyMs(b.scheme.id) ?? Infinity));
     }
@@ -369,7 +367,7 @@ export function chooseSchemes(
     candidates,
     excluded,
     orderedBy,
-    performanceIncluded: candidates.some((c) => c.timings !== null),
+    performanceIncluded,
     notDerived: [...new Set(notDerived)],
     cannotDecide: [...CANNOT_DECIDE],
   };
@@ -382,9 +380,9 @@ export function chooseSchemes(
  * only the chooser has to walk away with.
  */
 export const ROLE_NOTE: Record<Role, string> = {
-  kem: 'A KEM agrees a shared secret; it proves nothing about who you agreed it with. That is the signature’s job — a deployment needs both.',
+  kem: 'A KEM establishes a shared secret. The protocol authenticates the peer separately, for example with a signature and a trusted verification key or with a pre-shared key.',
   signature:
-    'A signature proves who produced something, to anyone, later; it agrees no shared secret. That is the KEM’s job — a deployment needs both.',
+    'A signature verifies under a public key. Attribution depends on trusting the link between that verification key and the signer. Shared-secret establishment is a separate step that can use a KEM.',
 };
 
 export const ROLE_LABEL: Record<Role, string> = {

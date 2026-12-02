@@ -811,9 +811,9 @@ export async function driveAllStates(page: Page, label: string): Promise<void> {
   await scanAt('a side-channel-sensitive environment, with Falcon excluded');
 
   // ...which leaves nothing, and an empty shortlist is a real state that has
-  // to render, name the closest miss, and pass the gate like any other.
+  // to render the deferred sets and actual exclusions, and pass the gate like any other.
   await expect(page.locator('[data-shortlist-state="empty"]')).toBeVisible();
-  await scanAt('constraints nothing survives, with the closest miss named');
+  await scanAt('empty shortlist, with deferred sets and exclusions');
 
   await page.locator('#c-sidechannel').uncheck();
   await page.selectOption('#c-wire', 'any');

@@ -253,7 +253,7 @@ describe('performance is included only when it was measured', () => {
       ],
     } as unknown as BenchmarkRun;
     const withBench = chooseSchemes(DEFAULT_CONSTRAINTS, rows, run);
-    expect(withBench.performanceIncluded).toBe(true);
+    expect(withBench.performanceIncluded).toBe(false);
     expect(withBench.candidates.find((c) => c.schemeId === target.schemeId)!.timings).not.toBeNull();
   });
 });
@@ -262,8 +262,8 @@ describe('the two tracks are not interchangeable, and the page says why', () => 
   it('each role note explains what the other role does instead', () => {
     expect(ROLE_NOTE.kem).toMatch(/shared secret/);
     expect(ROLE_NOTE.kem).toMatch(/signature/);
-    expect(ROLE_NOTE.signature).toMatch(/who produced/);
+    expect(ROLE_NOTE.signature).toMatch(/trusting the link between that verification key and the signer/);
     expect(ROLE_NOTE.signature).toMatch(/KEM/);
-    for (const note of Object.values(ROLE_NOTE)) expect(note).toMatch(/needs both/);
+    expect(ROLE_NOTE.kem).toMatch(/pre-shared key/);
   });
 });

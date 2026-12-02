@@ -1,36 +1,19 @@
 /**
- * What one TLS 1.3 key exchange and one server authentication actually cost on
- * the wire, in bytes, for a chosen (KEM, signature) pair.
+ * Measure the library buffers produced for a sample key exchange and signature.
  *
- * WHAT MAKES THIS DIFFERENT FROM THE OTHER HANDSHAKE CALCULATORS IN THIS FLEET:
- * it is not a sum of published constants. The page runs the KEM, runs the
- * signature, concatenates the four buffers it is holding, and reads `.length`
- * off the concatenation. `crypto-lab-pq-families` computes the same figure from
- * hardcoded constants and `crypto-lab-hybrid-guide` carries three hardcoded
- * rows; both are correct today and neither would notice if it stopped being.
- *
- * HONEST SCOPE, stated on the panel as well as here. This counts the four
- * cryptographic objects that dominate a post-quantum handshake's growth:
- *
- *   ClientHello  key_share      the client's KEM public key
- *   ServerHello  key_share      the KEM ciphertext
- *   Certificate                 the server's signature public key
- *   CertificateVerify           the signature over the transcript
- *
- * It is NOT a full handshake. It excludes record and message framing, the
- * extension and cipher-suite lists, session tickets, the certificate chain
- * above the leaf, the X.509 wrapper around the public key, ALPN, SNI, and the
- * Finished MACs. A real ClientHello is several hundred bytes before a key share
- * is added. What this measures is the part that changes by kilobytes when you
- * move from X25519 + Ed25519 to a post-quantum pair, which is the part the
- * choice actually decides.
+ * The four components are a KEM public key, KEM ciphertext, signature public
+ * key, and signature on the fixed demonstration message. Their concatenation
+ * illustrates how primitive sizes vary. It does not serialize a TLS handshake:
+ * TLS can use different key encodings and constrains negotiable groups and
+ * signature schemes. Record framing, negotiation and certificates are outside
+ * this calculation.
  */
 
 import { KEMS, SIGNERS, DERIVATION_MESSAGE } from '../derive/adapters';
 import { SCHEMES_BY_ID } from '../derive/schemes';
 
 export interface HandshakePart {
-  /** The TLS message this object rides in. */
+  /** The role this raw buffer plays in the demonstration. */
   message: string;
   /** What the object is. */
   what: string;
@@ -86,15 +69,15 @@ export function computeHandshake(kemId: string, sigId: string): HandshakeCost {
   const serverKeys = signer.keygen();
   const signature = signer.sign(DERIVATION_MESSAGE, serverKeys.secretKey);
 
-  // The four objects, in the order they cross the wire.
+  // Join the four measured buffers without introducing protocol encoding.
   const buffers = [clientKeys.publicKey, cipherText, serverKeys.publicKey, signature];
   const wire = concatBytes(buffers);
 
   const parts: HandshakePart[] = [
-    { message: 'ClientHello', what: `key_share — ${kemScheme.label} public key`, bytes: clientKeys.publicKey.length },
-    { message: 'ServerHello', what: `key_share — ${kemScheme.label} ciphertext`, bytes: cipherText.length },
-    { message: 'Certificate', what: `${sigScheme.label} public key`, bytes: serverKeys.publicKey.length },
-    { message: 'CertificateVerify', what: `${sigScheme.label} signature`, bytes: signature.length },
+    { message: 'Client exchange public key', what: ` ${kemScheme.label} public key`, bytes: clientKeys.publicKey.length },
+    { message: 'Server exchange ciphertext', what: ` ${kemScheme.label} ciphertext`, bytes: cipherText.length },
+    { message: 'Authentication public key', what: `${sigScheme.label} public key`, bytes: serverKeys.publicKey.length },
+    { message: 'Demonstration signature', what: `${sigScheme.label} signature`, bytes: signature.length },
   ];
 
   return {

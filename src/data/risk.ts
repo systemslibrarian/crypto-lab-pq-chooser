@@ -54,10 +54,10 @@ export const RISK_ROWS: readonly RiskRow[] = [
   },
   {
     subject: 'ML-KEM',
-    risk: 'Implicit rejection — decapsulation never fails.',
+    risk: 'ML-KEM validates inputs before implicit rejection.',
     detail:
-      'FIPS 203 specifies that a bad ciphertext returns a pseudorandom key rather than an error. The caller gets no signal at all, so an integration that expects an exception on corruption will silently proceed with the wrong key. The fixture further down this page does exactly that, and every check passes.',
-    evidence: [lab('kem-trap', 'KEM Trap — its whole subject')],
+      'FIPS 203 requires the interface to reject inputs of the wrong type or length. After input validation, a ciphertext that fails the internal consistency check yields a pseudorandom key without revealing that decision. The fixture shows one correctly sized modified ciphertext.',
+    evidence: [lab('kem-trap', 'KEM Trap — its whole subject'), { label: 'FIPS 203 §6.3 and Algorithm 18', href: 'https://doi.org/10.6028/NIST.FIPS.203' }],
     measuredHere:
       'Demonstrated on this page: "What this table cannot see" corrupts one ciphertext byte and decapsulates it.',
   },

@@ -259,12 +259,29 @@ function applyRoleVisibility(): void {
     el.hidden = el.dataset.roleOnly !== constraints.role;
   }
   for (const tab of app.querySelectorAll<HTMLButtonElement>('.role-tab')) {
-    tab.setAttribute('aria-selected', String(tab.dataset.role === constraints.role));
+    const selected = tab.dataset.role === constraints.role;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
   }
   shortlistHost.setAttribute('aria-labelledby', `role-${constraints.role}`);
 }
 
-for (const tab of app.querySelectorAll<HTMLButtonElement>('.role-tab')) {
+const roleTabs = [...app.querySelectorAll<HTMLButtonElement>('.role-tab')];
+for (const tab of roleTabs) {
+  tab.addEventListener('keydown', (event) => {
+    const index = roleTabs.indexOf(tab);
+    const destinations: Record<string, number> = {
+      Home: 0,
+      End: roleTabs.length - 1,
+      ArrowLeft: (index - 1 + roleTabs.length) % roleTabs.length,
+      ArrowRight: (index + 1) % roleTabs.length,
+    };
+    const next = roleTabs[destinations[event.key]];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    next.click();
+  });
   tab.addEventListener('click', () => {
     constraints = { ...constraints, role: (tab.dataset.role as Role) ?? 'kem' };
     applyRoleVisibility();
