@@ -212,6 +212,8 @@ export function renderRelated(): string {
         This page answers <em>which one</em>. Every <em>why</em> lives in a lab of its own.
       </p>
       <ul class="related" role="list">${items}</ul>
+      <h3>Further reading</h3>
+      <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · December 2026</a> — shared dated notice and source links.</p>
     </section>`;
 }
 

@@ -126,6 +126,10 @@ npm run test:a11y  # axe WCAG 2.1 A/AA gate against the production build
 npm run test:claims
 ```
 
+## Further reading
+
+- [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
+
 ## Related Demos
 
 | Lab | What it adds |
