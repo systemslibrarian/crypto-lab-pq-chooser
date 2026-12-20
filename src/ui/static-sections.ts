@@ -22,8 +22,8 @@ export function renderHero(): string {
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
         <p class="cl-hero-why-text">
-          Quantum computers exist today. Q-Day would require one powerful and reliable enough
-          to break common public-key systems. These measurements show what switching to
+          Quantum computers already exist. Fault tolerance keeps errors in check. Q-Day is when a
+          quantum computer can break a deployed public-key system in a practical time. These measurements show what switching to
           post-quantum cryptography costs on an ordinary computer today.
         </p>
       </aside>
