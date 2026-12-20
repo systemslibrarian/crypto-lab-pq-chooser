@@ -22,9 +22,9 @@ export function renderHero(): string {
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
         <p class="cl-hero-why-text">
-          Migration decisions get made from tables somebody typed in years ago, and a typed-in
-          number cannot tell you which of its digits is a range. A derived one shows the
-          difference instead of asserting it.
+          Quantum computers exist today. Q-Day would require one powerful and reliable enough
+          to break common public-key systems. These measurements show what switching to
+          post-quantum cryptography costs on an ordinary computer today.
         </p>
       </aside>
     </header>`;
