@@ -49,6 +49,16 @@
   color-scheme: dark;
 }
 
+#further-reading {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+#further-reading li + li { margin-top: 0.75rem; }
+#further-reading a { overflow-wrap: anywhere; }
+
 /*
  * Border-box everywhere.
  *

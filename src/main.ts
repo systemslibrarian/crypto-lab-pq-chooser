@@ -103,6 +103,15 @@ app.innerHTML = `
       ${renderScope()}
       ${renderRelated()}
     </main>
+    <section id="further-reading" aria-labelledby="further-reading-title">
+      <h2 id="further-reading-title">Further reading</h2>
+      <p>These are the defining NIST standards for the ML-KEM, ML-DSA and SLH-DSA families shown here.</p>
+      <ul role="list">
+        <li role="listitem" data-paper-id="CL11489"><strong>ML-KEM key establishment.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Key-Encapsulation Mechanism Standard</cite>. FIPS 203, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defines the ML-KEM parameter families compared by the lab.</li>
+        <li role="listitem" data-paper-id="CL11488"><strong>ML-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Digital Signature Standard</cite>. FIPS 204, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines the standardized ML-DSA signature families.</li>
+        <li role="listitem" data-paper-id="CL11486"><strong>SLH-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Stateless Hash-Based Digital Signature Standard</cite>. FIPS 205, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defines the standardized hash-based signature families.</li>
+      </ul>
+    </section>
     ${renderFooter()}
   </div>`;
 

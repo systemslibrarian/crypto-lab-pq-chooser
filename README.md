@@ -128,6 +128,17 @@ npm run test:claims
 
 ## Further reading
 
+The page's reading section is visible outside `<main>`, before the footer. It names
+the three defining NIST standards for the standardized families:
+
+- **ML-KEM key establishment:** National Institute of Standards and Technology (US). *Module-Lattice-Based Key-Encapsulation Mechanism Standard*. FIPS 203, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Catalog CL11489.
+- **ML-DSA signatures:** National Institute of Standards and Technology (US). *Module-Lattice-Based Digital Signature Standard*. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488.
+- **SLH-DSA signatures:** National Institute of Standards and Technology (US). *Stateless Hash-Based Digital Signature Standard*. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486.
+
+DOI metadata, editions and catalog identities were checked on **21 December 2026 UTC**.
+This bibliographic check does not extend the scientific review or complete the full
+Accuracy pass. The [verification record](docs/doi-verification.json) preserves its scope.
+
 - [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
 
 ## Related Demos
