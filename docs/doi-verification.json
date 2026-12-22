@@ -1,7 +1,7 @@
 {
-  "checkedUtc": "2026-12-21T00:53:41.495690+00:00",
+  "checkedUtc": "2026-12-22T02:13:42.514636+00:00",
   "scope": "Bibliographic DOI, edition, byline and catalog-identity checks for three standardized NIST families. Official NIST descriptions consulted for function roles. No new scientific reading credit, full Accuracy acceptance or hardness analysis; full rollout states remain unchanged.",
-  "catalog": "https://docs.google.com/spreadsheets/d/1vHIyL88IBZHCdwqUG6-ilhVkJpnoqcpyl6CZCqxT-kM/edit",
+  "catalog": "Master Catalog; dated work identities and row positions recorded in catalogSelection.",
   "records": [
     {
       "catalogId": "CL11489",
@@ -47,6 +47,78 @@
       "crossrefPages": null,
       "officialSource": "https://csrc.nist.gov/pubs/fips/205/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.205"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-186",
+      "crossrefDoi": "10.6028/nist.sp.800-186",
+      "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+      "authors": [
+        "Lily Chen",
+        "Dustin Moody",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "Karen Randall"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-186",
+      "catalogId": "CL18993",
+      "catalogRowAtCheck": 44026,
+      "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+      "checkedUtc": "2026-12-22T02:13:42.514602+00:00",
+      "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final"
     }
-  ]
+  ],
+  "enrichmentScope": "Minimum-four current catalog work selection for construction and secure implementation. Existing template citation rows and policy links retained; added citation copy checked independently and every DOI checked across the full section. Scientific, policy, accuracy and corpus review states unchanged.",
+  "addedReadingRecords": [
+    {
+      "label": "Classical comparison curve parameters",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+      "doi": "10.6028/NIST.SP.800-186",
+      "catalogId": "CL18993",
+      "checkedUtc": "2026-12-22",
+      "note": "Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats."
+    }
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:13:42.514639+00:00",
+    "method": "Direct fit to existing constructions and implementation components; original publications and normative standards preferred. Existing citation copy retained. No new scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.FIPS.203",
+        "catalogId": "CL11489",
+        "catalogRowAtCheck": 35055,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The normative ML-KEM algorithm specification for the measured KEM families."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.204",
+        "catalogId": "CL11488",
+        "catalogRowAtCheck": 35054,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the published work; catalog and publisher PDF byte equivalence is not inferred.",
+        "selectionReason": "The normative ML-DSA algorithm specification for the measured signature families."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.205",
+        "catalogId": "CL11486",
+        "catalogRowAtCheck": 35052,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current Master Catalog DOI and titled work matched to the published specification or construction paper; source-PDF byte equivalence is not inferred.",
+        "selectionReason": "The normative SLH-DSA algorithm specification for the measured hash-based signature families."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-186",
+        "catalogId": "CL18993",
+        "catalogRowAtCheck": 44026,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+        "selectionReason": "Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats."
+      }
+    ]
+  }
 }

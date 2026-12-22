@@ -135,6 +135,10 @@ the three defining NIST standards for the standardized families:
 - **ML-DSA signatures:** National Institute of Standards and Technology (US). *Module-Lattice-Based Digital Signature Standard*. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488.
 - **SLH-DSA signatures:** National Institute of Standards and Technology (US). *Stateless Hash-Based Digital Signature Standard*. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486.
 
+- **Classical comparison curve parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.
+
+Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
+
 DOI metadata, editions and catalog identities were checked on **21 December 2026 UTC**.
 This bibliographic check does not extend the scientific review or complete the full
 Accuracy pass. The [verification record](docs/doi-verification.json) preserves its scope.
