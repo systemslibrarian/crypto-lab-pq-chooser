@@ -69,13 +69,3 @@ export const RISK_ROWS: readonly RiskRow[] = [
     evidence: [lab('kyberslash', 'KyberSlash'), lab('pq-families', 'PQ Families')],
   },
 ];
-
-/** The cross-links out. The chooser answers *which one* and hands off every *why*. */
-export const RELATED_DEMOS: readonly { label: string; href: string; why: string }[] = [
-  { ...lab('pq-families', 'PQ Families'), why: 'Why lattices won, and the five-family landscape these rows sit inside.' },
-  { ...lab('falcon-seal', 'Falcon Seal'), why: 'Falcon’s sampler, and why its signatures are variable-length.' },
-  { ...lab('dilithium-seal', 'Dilithium Seal'), why: 'ML-DSA in depth, and the Round-3-versus-FIPS-204 distinction behind rows 1 and 2 of the misquote panel.' },
-  { ...lab('hybrid-guide', 'Hybrid Guide'), why: 'Whether to go hybrid at all, and the migration timeline.' },
-  { ...lab('kem-trap', 'KEM Trap'), why: 'ML-KEM implicit rejection — what integrations do with the silence.' },
-  { ...lab('kyberslash', 'KyberSlash'), why: 'The timing leak, in the code that had it.' },
-];

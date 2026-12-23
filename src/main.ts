@@ -54,10 +54,8 @@ import {
 import { MAX_PINNED, renderComparePanel, renderCompareTray } from './ui/compare-tray';
 import {
   renderLimitedSignatureDraft,
-  renderFooter,
   renderHero,
   renderIntroLong,
-  renderRelated,
   renderRiskPanel,
   renderScope,
   renderSectionNav,
@@ -83,9 +81,12 @@ let coreReady = false;
 let coreMs: number | null = null;
 let allMs: number | null = null;
 
-app.innerHTML = `
-  <div class="wrap">
-    <main>
+// The page shell is static in index.html: <main>, then Further reading and
+// Related demos (written by scripts/reading-sync.mjs from src/reading.json and
+// src/related.json), then the scripture footer. Only <main> is drawn here.
+const mainEl = app.querySelector('main');
+if (!mainEl) throw new Error('missing <main>');
+mainEl.innerHTML = `
       ${renderHero()}
       ${renderChooserPanel(constraints)}
       ${renderSectionNav()}
@@ -100,21 +101,7 @@ app.innerHTML = `
       ${renderRiskPanel()}
       ${renderNegativeClaimPanel()}
       ${renderLimitedSignatureDraft()}
-      ${renderScope()}
-      ${renderRelated()}
-    </main>
-    <section id="further-reading" aria-labelledby="further-reading-title">
-      <h2 id="further-reading-title">Further reading</h2>
-      <p>These are the defining NIST standards for the ML-KEM, ML-DSA and SLH-DSA families shown here.</p>
-      <ul role="list">
-        <li role="listitem" data-paper-id="CL11489"><strong>ML-KEM key establishment.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Key-Encapsulation Mechanism Standard</cite>. FIPS 203, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defines the ML-KEM parameter families compared by the lab.</li>
-        <li role="listitem" data-paper-id="CL11488"><strong>ML-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Digital Signature Standard</cite>. FIPS 204, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines the standardized ML-DSA signature families.</li>
-        <li role="listitem" data-paper-id="CL11486"><strong>SLH-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Stateless Hash-Based Digital Signature Standard</cite>. FIPS 205, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defines the standardized hash-based signature families.</li>
-        <li role="listitem" data-reading-added="minimum-four" data-paper-id="CL18993"><strong>Classical comparison curve parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.</li>
-      </ul>
-    </section>
-    ${renderFooter()}
-  </div>`;
+      ${renderScope()}`;
 
 const matrixStatus = qs(app, '#matrix-status');
 const logList = qs(app, '#log-list');

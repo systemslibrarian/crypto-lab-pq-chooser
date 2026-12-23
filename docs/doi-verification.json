@@ -70,6 +70,57 @@
       "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
       "checkedUtc": "2026-12-22T02:13:42.514602+00:00",
       "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final"
+    },
+    {
+      "catalogId": "CL3514",
+      "doi": "10.1109/dac18074.2021.9586131",
+      "title": "FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks",
+      "authors": [
+        "Emre Karabulut",
+        "Aydin Aysu"
+      ],
+      "year": 2021,
+      "venue": "2021 58th ACM/IEEE Design Automation Conference (DAC)",
+      "citation": "Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/dac18074.2021.9586131",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL174",
+      "doi": "10.46586/tches.v2025.i2.209-234",
+      "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Karthikeyan Bhargavan",
+        "Shivam Bhasin",
+        "Anupam Chattopadhyay",
+        "Tee Kiah Chia",
+        "Matthias J. Kannwischer",
+        "Franziskus Kiefer",
+        "Thales Bandiera Paiva",
+        "Prasanna Ravi",
+        "Goutam Tamvada"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i2.209-234",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL9651",
+      "doi": "10.14722/ndss.2020.24203",
+      "title": "Post-Quantum Authentication in TLS 1.3: A Performance Study",
+      "authors": [
+        "Dimitrios Sikeridis",
+        "Panos Kampanakis",
+        "Michael Devetsikiotis"
+      ],
+      "year": 2020,
+      "venue": "Network and Distributed System Security Symposium",
+      "citation": "Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2020.24203",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "enrichmentScope": "Minimum-four current catalog work selection for construction and secure implementation. Existing template citation rows and policy links retained; added citation copy checked independently and every DOI checked across the full section. Scientific, policy, accuracy and corpus review states unchanged.",

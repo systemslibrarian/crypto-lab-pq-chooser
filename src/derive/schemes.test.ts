@@ -39,7 +39,6 @@ import { renderLogPanel } from '../ui/log';
 import {
   renderHero,
   renderIntroLong,
-  renderRelated,
   renderRiskPanel,
   renderScope,
   renderSectionNav,
@@ -184,6 +183,21 @@ describe('invariant 1 — no display path reads a size constant', () => {
   });
 });
 
+/**
+ * The related-demos list and the scripture footer are static markup in
+ * index.html now rather than a renderer (Related demos is generated from
+ * src/related.json). They are part of the initial page, so the scan below
+ * reads them from the file. Further reading is left out, as it always was:
+ * its citations carry document numbers ("NIST SP 800-186") that are not sizes.
+ */
+function staticPageEnd(): string {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  const start = html.indexOf('<!-- BEGIN GENERATED RELATED DEMOS -->');
+  const end = html.indexOf('</footer>', start);
+  if (start < 0 || end < 0) throw new Error('index.html lost its Related demos block or its footer');
+  return html.slice(start, end);
+}
+
 describe('invariant 1, by output — the page shows no figure before it derives one', () => {
   /**
    * The five misquote CLAIMS are removed before the scan, and that is the one
@@ -212,7 +226,7 @@ describe('invariant 1, by output — the page shows no figure before it derives 
       renderRiskPanel(),
       renderNegativeClaimPanel(),
       renderScope(),
-      renderRelated(),
+      staticPageEnd(),
     ].join('\n');
 
     for (const row of MISQUOTE_ROWS) html = html.split(row.misquote).join(' [quoted claim] ');

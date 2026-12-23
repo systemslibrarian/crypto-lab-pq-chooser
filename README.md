@@ -128,14 +128,20 @@ npm run test:claims
 
 ## Further reading
 
-The page's reading section is visible outside `<main>`, before the footer. It names
-the three defining NIST standards for the standardized families:
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- **ML-KEM key establishment:** National Institute of Standards and Technology (US). *Module-Lattice-Based Key-Encapsulation Mechanism Standard*. FIPS 203, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Catalog CL11489.
-- **ML-DSA signatures:** National Institute of Standards and Technology (US). *Module-Lattice-Based Digital Signature Standard*. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488.
-- **SLH-DSA signatures:** National Institute of Standards and Technology (US). *Stateless Hash-Based Digital Signature Standard*. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
+- **ML-KEM key establishment.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defines the ML-KEM parameter families compared by the lab.
+- **ML-DSA signatures.** National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defines the standardized ML-DSA signature families.
+- **SLH-DSA signatures.** National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Defines the standardized hash-based signature families.
 - **Classical comparison curve parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.
+- **Electromagnetic key recovery on Falcon.** Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696. [doi:10.1109/dac18074.2021.9586131](https://doi.org/10.1109/dac18074.2021.9586131). Extracts Falcon signing keys from about 10,000 electromagnetic measurements of the reference software on an Arm Cortex-M4 by targeting the floating-point multiplications in its Fast Fourier Transform: the physical leakage behind the Falcon row of the implementation-risk table, which no size, timing or round trip on this page can detect.
+- **KyberSlash timing attacks on ML-KEM implementations.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Presents two timing vulnerabilities from secret-dependent divisions in several Kyber implementations, the official reference code among them, and recovers secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4: the attack behind the KyberSlash row of the implementation-risk table.
+- **Cost of post-quantum signatures in TLS 1.3.** Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020. [doi:10.14722/ndss.2020.24203](https://doi.org/10.14722/ndss.2020.24203). Measures how NIST's candidate post-quantum signature algorithms change TLS 1.3 handshake time and server connection rate under realistic network conditions, weighing long signatures against heavy computation: the same size-against-speed trade-off as this lab's buffer calculator and benchmark, measured on a network rather than in one browser.
+- **Curve status · December 2026.** Crypto Lab. Curve status · December 2026. [Dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). Shared dated notice and source links.
+
+<!-- END GENERATED FURTHER READING -->
 
 Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
 
@@ -143,21 +149,18 @@ DOI metadata, editions and catalog identities were checked on **21 December 2026
 This bibliographic check does not extend the scientific review or complete the full
 Accuracy pass. The [verification record](docs/doi-verification.json) preserves its scope.
 
-- [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
+## Related demos
 
-## Related Demos
+<!-- BEGIN GENERATED RELATED DEMOS -->
 
-| Lab | What it adds |
-|---|---|
-| [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | Why lattices won, and the five-family landscape these rows sit inside |
-| [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) | Falcon's Gaussian sampler, and why its signatures are variable-length |
-| [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) | ML-DSA in depth, and the Round-3-versus-FIPS-204 distinction behind misquote rows 1 and 2 |
-| [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) | Whether to go hybrid at all, and the migration timeline |
-| [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) | ML-KEM implicit rejection — what integrations do with the silence |
-| [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) | The division-by-q timing leak, in the code that had it |
-| [Multivariate UOV](https://systemslibrarian.github.io/crypto-lab-multivariate/) | The lab that recorded misquote row 5, and the UOV public-key arithmetic behind it |
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
+- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
+- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
 
-This page answers *which one*. Every *why* lives in a lab of its own.
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

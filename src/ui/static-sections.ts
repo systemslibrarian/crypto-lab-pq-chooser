@@ -1,10 +1,10 @@
 /**
  * The parts of the page that do not change: the hero, the plain-language
- * on-ramp, the implementation-risk column, the honest-scope block, the
- * cross-links, and the scripture footer.
+ * on-ramp, the implementation-risk column and the honest-scope block. The
+ * cross-links and the scripture footer are static in index.html.
  */
 
-import { RELATED_DEMOS, RISK_ROWS } from '../data/risk';
+import { RISK_ROWS } from '../data/risk';
 import { RUNTIME_FACTS } from '../data/runtime';
 import { escapeHTML } from './helpers';
 
@@ -195,33 +195,6 @@ export function renderScope(): string {
         vetted implementation in the environment you are actually deploying to.
       </p>
     </section>`;
-}
-
-export function renderRelated(): string {
-  const items = RELATED_DEMOS.map(
-    (d) => `<li role="listitem">
-      <a href="${escapeHTML(d.href)}" target="_blank" rel="noopener">${escapeHTML(d.label)}</a>
-      <span class="why">${escapeHTML(d.why)}</span>
-    </li>`
-  ).join('');
-  return `
-    <section class="card" id="related" aria-labelledby="related-h">
-      <span class="eyebrow">Where to go next</span>
-      <h2 id="related-h">Related demos</h2>
-      <p class="card-lead">
-        This page answers <em>which one</em>. Every <em>why</em> lives in a lab of its own.
-      </p>
-      <ul class="related" role="list">${items}</ul>
-      <h3>Further reading</h3>
-      <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · December 2026</a> — shared dated notice and source links.</p>
-    </section>`;
-}
-
-export function renderFooter(): string {
-  return `
-    <footer class="scripture-footer">
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>`;
 }
 
 export function renderLimitedSignatureDraft(): string {

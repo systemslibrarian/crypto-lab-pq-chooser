@@ -222,7 +222,47 @@
         else dedupeBanner();
       })();
     </script>
-    <div id="app"></div>
+    <div id="app">
+      <div class="wrap">
+        <main></main>
+        <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>ML-KEM key establishment.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defines the ML-KEM parameter families compared by the lab.</li>
+      <li><strong>ML-DSA signatures.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines the standardized ML-DSA signature families.</li>
+      <li><strong>SLH-DSA signatures.</strong> National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defines the standardized hash-based signature families.</li>
+      <li><strong>Classical comparison curve parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.</li>
+      <li><strong>Electromagnetic key recovery on Falcon.</strong> Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696. <a href="https://doi.org/10.1109/dac18074.2021.9586131" target="_blank" rel="noopener noreferrer">doi:10.1109/dac18074.2021.9586131</a>. Extracts Falcon signing keys from about 10,000 electromagnetic measurements of the reference software on an Arm Cortex-M4 by targeting the floating-point multiplications in its Fast Fourier Transform: the physical leakage behind the Falcon row of the implementation-risk table, which no size, timing or round trip on this page can detect.</li>
+      <li><strong>KyberSlash timing attacks on ML-KEM implementations.</strong> Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. <a href="https://doi.org/10.46586/tches.v2025.i2.209-234" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2025.i2.209-234</a>. Presents two timing vulnerabilities from secret-dependent divisions in several Kyber implementations, the official reference code among them, and recovers secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4: the attack behind the KyberSlash row of the implementation-risk table.</li>
+      <li><strong>Cost of post-quantum signatures in TLS 1.3.</strong> Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020. <a href="https://doi.org/10.14722/ndss.2020.24203" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2020.24203</a>. Measures how NIST&#39;s candidate post-quantum signature algorithms change TLS 1.3 handshake time and server connection rate under realistic network conditions, weighing long signatures against heavy computation: the same size-against-speed trade-off as this lab&#39;s buffer calculator and benchmark, measured on a network rather than in one browser.</li>
+      <li><strong>Curve status · December 2026.</strong> Crypto Lab. Curve status · December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Dated notice and sources</a>. Shared dated notice and source links.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+        <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/">Falcon Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">Hybrid Guide</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kem-trap/">KEM Trap</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">KyberSlash</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+        <footer class="scripture-footer">
+          <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
