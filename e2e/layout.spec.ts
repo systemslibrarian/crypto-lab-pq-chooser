@@ -72,6 +72,46 @@ test.describe('the first viewport', () => {
       // control must be above the fold, and on the stricter of the two
       // platforms it clears it by 66px.
       const HEADROOM = 48;
+
+      if (name.startsWith('phone')) {
+        // ON A PHONE THE FIRST ACTION IS THE STRIP. The fleet's one layout
+        // (owner decision 2026-12-23) puts the numbered exhibit strip between
+        // the hero and the first exhibit, and the chooser is exhibit 01 below
+        // it. Eleven cells in two columns cost about 340px at this width, so
+        // the role selector can no longer share the first phone screen with
+        // the fleet-standard hero: it was measured at 724px before the strip
+        // and 1093px after it. What has to be visible without scrolling now is
+        // the strip's link into the chooser, with the same headroom as before.
+        const jump = await boxOf(page, '.exhibit-strip a[href="#chooser"]');
+        expect(
+          jump.bottom,
+          `the strip's link to the chooser must be reachable without scrolling at ${name} (it ends at ${Math.round(jump.bottom)}px in a ${viewport.height}px viewport)`
+        ).toBeLessThan(viewport.height - HEADROOM);
+        await expect(page.locator('.exhibit-strip a[href="#chooser"]')).toHaveAccessibleName('Choose');
+
+        // The chooser itself, heading and role selector, is one short scroll
+        // below: inside one and a half screens, which leaves room for two
+        // wrapped strip rows on a wider font.
+        const tab = await boxOf(page, '#role-kem');
+        expect(
+          tab.bottom,
+          `the role selector should be one short scroll down at ${name} (it ends at ${Math.round(tab.bottom)}px, ${(tab.bottom / viewport.height).toFixed(2)} viewports down)`
+        ).toBeLessThan(viewport.height * 1.5);
+        const heading = await boxOf(page, '#chooser-h');
+        expect(heading.bottom, `the chooser's own heading at ${name}`).toBeLessThan(viewport.height * 1.5);
+
+        // The whole decision surface: measured at 1.2 viewports before the
+        // strip and 1.6 after it, so the bar moves from 1.5 to 2 viewports,
+        // the same proportional headroom it had. It still catches a regression
+        // that turns the constraints into a scavenger hunt.
+        const lastConstraint = await boxOf(page, '#c-wire');
+        expect(
+          lastConstraint.bottom,
+          `the whole decision surface should be a short scroll at ${name} (it ends at ${Math.round(lastConstraint.bottom)}px, ${(lastConstraint.bottom / viewport.height).toFixed(2)} viewports down)`
+        ).toBeLessThan(viewport.height * 2);
+        return;
+      }
+
       const tab = await boxOf(page, '#role-kem');
       expect(
         tab.bottom,

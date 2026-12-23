@@ -624,9 +624,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   //
   // The landmark four are wanted because they are best-practice rather than
   // WCAG-tagged, and this page has the shape they catch: a sticky
-  // `<header role="banner">` above a `<div id="app">` holding a `<main>`, an
-  // `<aside class="cl-hero-why">`, one `<nav>` in the shared bar, and a
-  // `<footer>`.
+  // `<header role="banner">` with its own `<nav>`, above a `<div id="app">`
+  // holding a `<main>` (with an `<aside class="cl-hero-why">` and the exhibit
+  // strip's `<nav>`), then the Related demos `<nav>` and a `<footer>`.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([

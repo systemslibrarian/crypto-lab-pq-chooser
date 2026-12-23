@@ -7,10 +7,11 @@
  * before they had any reason to care. The order now is:
  *
  *   1. what this is, in three sentences
- *   2. choose a role, set constraints, get a shortlist   <- first viewport
- *   3. compare what you pinned
- *   4. measure: handshake bytes, and a real benchmark
- *   5. the full matrix, and every exhibit behind the shortlist
+ *   2. the exhibit strip, numbered, one link per section (the fleet's layout)
+ *   3. choose a role, set constraints, get a shortlist   <- first viewport on a desktop
+ *   4. compare what you pinned
+ *   5. measure: handshake bytes, and a real benchmark
+ *   6. the full matrix, and every exhibit behind the shortlist
  *
  * so the first question becomes "given my constraints, which two should I
  * investigate, and what is the evidence?" — and all the evidence is still
@@ -88,8 +89,8 @@ const mainEl = app.querySelector('main');
 if (!mainEl) throw new Error('missing <main>');
 mainEl.innerHTML = `
       ${renderHero()}
-      ${renderChooserPanel(constraints)}
       ${renderSectionNav()}
+      ${renderChooserPanel(constraints)}
       ${renderComparePanel()}
       ${renderWirePanel()}
       ${renderBenchPanel()}
@@ -120,6 +121,30 @@ const fixtureOutput = qs(app, '#fixture-output');
 const fixtureAgain = qs<HTMLButtonElement>(app, '#fixture-again');
 
 qs(app, '#cannot-decide').innerHTML = renderCannotDecide();
+
+// ── The exhibit strip marks the section being read ──────────────────────────
+
+/**
+ * A section is current once its top has reached the line it lands on after a
+ * strip jump (its `scroll-margin-top`, just under the sticky bar). Above the
+ * first section nothing is marked.
+ */
+const stripLinks = [...app.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item')];
+const stripTargets = stripLinks.map((link) => document.getElementById(link.hash.slice(1)));
+function markCurrentExhibit(): void {
+  let current = -1;
+  stripTargets.forEach((target, i) => {
+    if (!target) return;
+    const line = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    if (target.getBoundingClientRect().top <= line + 2) current = i;
+  });
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markCurrentExhibit, { passive: true });
+markCurrentExhibit();
 
 /**
  * Every scheme's caveat, so the comparison tray shows the same sentence the

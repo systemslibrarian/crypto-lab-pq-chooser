@@ -65,11 +65,14 @@ export function renderIntroLong(): string {
 }
 
 /**
- * A rail to the sections, because there are now fifteen of them.
+ * The exhibit strip: the fleet's numbered jump menu to the sections, directly
+ * under the hero (01 to 11, in page order, each under its own short name).
  *
  * Every entry is a real fragment link, and `scroll-margin-top` on the targets
  * keeps the sticky top bar from covering the heading it just scrolled to —
- * which `e2e/layout.spec.ts` measures rather than assumes.
+ * which `e2e/layout.spec.ts` measures rather than assumes. The number is
+ * aria-hidden, so each link is named by its title alone. `section-nav` stays
+ * on the nav because the layout gate finds the links by it.
  */
 export function renderSectionNav(): string {
   const links: Array<[string, string]> = [
@@ -86,10 +89,15 @@ export function renderSectionNav(): string {
     ['#scope', 'Honest scope'],
   ];
   return `
-    <nav class="section-nav" aria-label="Sections of this page">
-      <ul role="list">
-        ${links.map(([href, label]) => `<li role="listitem"><a href="${href}">${escapeHTML(label)}</a></li>`).join('')}
-      </ul>
+    <nav class="exhibit-strip section-nav" aria-label="Exhibits">
+      <ol role="list">
+        ${links
+          .map(
+            ([href, label], i) =>
+              `<li><a class="exhibit-strip-item" href="${href}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${escapeHTML(label)}</a></li>`
+          )
+          .join('')}
+      </ol>
     </nav>`;
 }
 
